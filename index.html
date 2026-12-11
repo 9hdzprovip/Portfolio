@@ -345,6 +345,28 @@
   .blk.hot .face { box-shadow: 0 0 18px var(--fc); }
   .cube-cap { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font: 500 .72rem var(--mono); color: var(--faint); }
 
+
+  /* ---------- Animated name ---------- */
+  .name { perspective: 600px; }
+  .name .w { display: inline-block; white-space: nowrap; }
+  .name .ch { display: inline-block; transform-origin: 50% 80%; cursor: default; will-change: transform; }
+  .name.intro .ch { animation: flipIn .9s cubic-bezier(.2,.8,.2,1.2) backwards; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes flipIn {
+    0% { opacity: 0; transform: translateY(.7em) rotateX(-95deg) scale(.6); filter: blur(6px); }
+    60% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: none; }
+  }
+  .name .ch.wave { animation: wave .7s cubic-bezier(.3,.7,.3,1); animation-delay: calc(var(--i) * 45ms); }
+  @keyframes wave {
+    0%, 100% { transform: none; color: var(--text); }
+    40% { transform: translateY(-.16em) rotate(-4deg); color: var(--accent); text-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 55%, transparent); }
+  }
+  .name .ch.pop { animation: pop .55s cubic-bezier(.3,1.6,.4,1); }
+  @keyframes pop { 0% { transform: none; } 35% { transform: translateY(-.22em) scale(1.18) rotate(-6deg); color: var(--accent); } 100% { transform: none; } }
+
+  /* ---------- Birds ---------- */
+  #birds { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
   /* ---------- 3D effects ---------- */
   #terrain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
   .tilt3d { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
@@ -353,25 +375,25 @@
   .project.tilt3d > div { transform: translateZ(14px); }
   .reveal3d { opacity: 0; transform: perspective(1000px) rotateX(16deg) translateY(48px) scale(.97); transform-origin: 50% 0; transition: opacity .9s ease, transform 1s cubic-bezier(.16,1,.3,1); }
   .reveal3d.in { opacity: 1; transform: none; }
-  .side h1 { background: linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--accent) 50%, var(--text) 60%, var(--text) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
-  @keyframes sheen { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal3d { opacity: 1; transform: none; }
     .blk-in { animation: none !important; }
+    #birds { display: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
 <canvas aria-hidden="true" id="terrain"></canvas>
+<canvas aria-hidden="true" id="birds"></canvas>
 <div aria-hidden="true" class="spotlight"></div>
 <a class="visually-hidden" href="#about">Skip to content</a>
 
 <div class="page">
   <!-- Left: identity, navigation, links (sticky on desktop) -->
   <header class="side">
-    <h1>Le Duc Chinh</h1>
+    <h1 class="name intro" id="name" aria-label="Le Duc Chinh">Le Duc Chinh</h1>
     <p class="role">Java Backend Developer</p>
     <p class="pitch">I build backend systems and data tools that are secure, well structured and easy for the next developer to maintain.</p>
     <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Intern and Fresher roles in Hanoi</p>
@@ -695,6 +717,89 @@
     }, { passive: true });
   }
 
+
+
+  // ===== Animated name: 3D flip-in, periodic wave, pop on hover =====
+  (function nameFx() {
+    const h = document.getElementById('name');
+    const words = h.textContent.trim().split(' ');
+    h.textContent = '';
+    let i = 0;
+    words.forEach((w, wi) => {
+      const ws = document.createElement('span'); ws.className = 'w'; ws.setAttribute('aria-hidden', 'true');
+      [...w].forEach((c) => { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; ch.style.setProperty('--i', i++); ws.append(ch); });
+      h.append(ws);
+      if (wi < words.length - 1) h.append(' ');
+    });
+    const chars = [...h.querySelectorAll('.ch')];
+    if (reduceMotion) { h.classList.remove('intro'); return; }
+    setTimeout(() => h.classList.remove('intro'), 900 + chars.length * 55);
+    function wave() {
+      chars.forEach((c) => { c.classList.remove('wave'); void c.offsetWidth; c.classList.add('wave'); });
+    }
+    setTimeout(() => { wave(); setInterval(wave, 6500); }, 2200);
+    chars.forEach((c) => c.addEventListener('pointerenter', () => {
+      if (h.classList.contains('intro')) return;
+      c.classList.remove('wave', 'pop'); void c.offsetWidth; c.classList.add('pop');
+    }));
+    chars.forEach((c) => c.addEventListener('animationend', () => c.classList.remove('wave', 'pop')));
+  })();
+
+  // ===== Flock of birds (boids) with flapping wings, avoids the pointer =====
+  (function birds() {
+    if (reduceMotion) return;
+    const cv = document.getElementById('birds'), ctx = cv.getContext('2d');
+    let W, H, dpr;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    const N = innerWidth < 700 ? 9 : 22;
+    const flock = Array.from({ length: N }, () => {
+      const depth = .55 + Math.random() * .9;               // parallax: near birds are bigger & faster
+      return { x: Math.random() * W, y: H * (.08 + Math.random() * .45), vx: 1 + Math.random(), vy: (Math.random() - .5) * .4,
+               depth, phase: Math.random() * 6.28, flap: .14 + Math.random() * .06 };
+    });
+    let px = -9999, py = -9999;
+    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
+    addEventListener('pointerleave', () => { px = py = -9999; });
+    function step() {
+      const light = document.documentElement.dataset.theme === 'light';
+      ctx.clearRect(0, 0, W, H);
+      for (const b of flock) {
+        let ax = 0, ay = 0, cx = 0, cy = 0, avx = 0, avy = 0, n = 0;
+        for (const o of flock) {
+          if (o === b) continue;
+          const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);
+          if (d < 140) { cx += o.x; cy += o.y; avx += o.vx; avy += o.vy; n++;
+            if (d < 26) { ax -= dx / d * .06; ay -= dy / d * .06; } }
+        }
+        if (n) { ax += ((cx / n) - b.x) * .0006 + ((avx / n) - b.vx) * .03; ay += ((cy / n) - b.y) * .0006 + ((avy / n) - b.vy) * .03; }
+        const mdx = b.x - px, mdy = b.y - py, md = Math.hypot(mdx, mdy);
+        if (md < 150) { ax += mdx / md * .35; ay += mdy / md * .35; }   // scatter from the pointer
+        ay += (H * .22 - b.y) * .00016;                                   // stay in the upper sky
+        b.vx += ax; b.vy += ay;
+        b.vx += (1.3 * b.depth - b.vx) * .01;                             // keep drifting to the right
+        const sp = Math.hypot(b.vx, b.vy), max = 2.6 * b.depth;
+        if (sp > max) { b.vx *= max / sp; b.vy *= max / sp; }
+        b.x += b.vx; b.y += b.vy;
+        if (b.x > W + 40) { b.x = -40; b.y = H * (.08 + Math.random() * .45); }
+        if (b.x < -60) b.x = W + 30;
+        if (b.y < -40) b.y = H + 20; if (b.y > H + 40) b.y = -20;
+        b.phase += b.flap * (1 + sp * .25);
+        // draw: gull silhouette seen from afar, wings flapping up and down
+        const s = 8 * b.depth, f = Math.sin(b.phase), ang = Math.atan2(b.vy, b.vx) * .35;
+        const tipY = -s * .55 * f, ctrlY = -s * .55 - s * .3 * f;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+        ctx.strokeStyle = light ? `rgba(19,32,51,${.18 + .25 * b.depth})` : `rgba(231,236,243,${.16 + .26 * b.depth})`;
+        ctx.lineWidth = 1 + .6 * b.depth; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-s, tipY); ctx.quadraticCurveTo(-s * .45, ctrlY, 0, 0);
+        ctx.quadraticCurveTo(s * .45, ctrlY, s, tipY);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    (function loop() { if (!document.hidden) step(); requestAnimationFrame(loop); })();
+  })();
 
   // ===== 3D data terrain background (pure canvas) =====
   (function terrain() {
