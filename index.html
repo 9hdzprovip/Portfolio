@@ -546,7 +546,7 @@ Right now I'm going deeper into <b class="text-text-primary font-semibold">Docke
 </div>
 <div>
 <dt class="sr-only">Backend projects</dt>
-<dd class="font-headline-lg text-[36px] leading-none font-bold text-text-primary tracking-tight"><span data-count="3">3</span></dd>
+<dd class="font-headline-lg text-[36px] leading-none font-bold text-text-primary tracking-tight"><span data-count="4">4</span></dd>
 <dd aria-hidden="true" class="mt-2 font-label-md text-label-md text-text-secondary">Backend projects built</dd>
 </div>
 <div>
@@ -572,7 +572,7 @@ Right now I'm going deeper into <b class="text-text-primary font-semibold">Docke
 <li class="flex items-start gap-3">
 <span class="about-icon shrink-0"><span class="material-symbols-outlined text-[20px]">construction</span></span>
 <div><p class="font-label-md text-[15px] font-semibold text-text-primary">Building</p>
-<p class="font-body-sm text-body-sm text-text-secondary">A chat app that answers data questions through LLM tool calling and MCP.</p></div>
+<p class="font-body-sm text-body-sm text-text-secondary">datakit: turning more BigQuery datasets into chatbots with LLM tool calling and MCP.</p></div>
 </li>
 <li class="flex items-start gap-3">
 <span class="about-icon shrink-0"><span class="material-symbols-outlined text-[20px]">school</span></span>
@@ -732,13 +732,94 @@ Open to work
 <span class="font-eyebrow text-eyebrow text-primary tracking-widest uppercase">03 / FEATURED PROJECTS</span>
 <h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Selected projects and technical decisions.</h2>
 </div>
-<!-- Project 01 Case Study Card -->
+<!-- Project 01 Case Study Card: datakit-mcp-chat -->
+<div class="glass-panel p-6 sm:p-8 md:p-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-6">
+<div class="space-y-2">
+<span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">01 / LLM · MCP · DATA ENGINEERING</span>
+<h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">DAC Ads Analytics Chatbot</h3>
+<p class="font-body-md text-body-md text-text-secondary">
+                A chatbot that answers natural-language questions over 45.5 million rows of Google Ads Transparency data. The model only chooses predefined metrics, groupings and filters; an MCP server turns that choice into a read-only SQL query on PostgreSQL. The engine was then generalised into <b class="text-text-primary font-semibold">datakit</b>, which turns any BigQuery dataset into a chatbot from one YAML file.
+              </p>
+</div>
+<div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-md bg-card-elevated border border-border-subtle font-code-xs text-code-xs text-text-primary">
+<span class="text-text-muted">ARCH:</span>
+<span class="text-primary font-medium">LibreChat → LLM tool calling → MCP server → PostgreSQL</span>
+</div>
+<div class="space-y-2.5">
+<span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider block">Key Highlights:</span>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-text-secondary font-body-sm text-body-sm">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>LLM never writes SQL: server compiles safe read-only queries</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>45.5M-row pipeline: BigQuery → Parquet → PostgreSQL</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>datakit: new dataset chatbot from a single YAML file</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>3 extra chatbots: e-commerce, political ads, bike sharing</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>Answers reconciled against source data and scored</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
+<span>4 MCP servers + LibreChat with Docker Compose</span>
+</li>
+</ul>
+</div>
+<div class="flex flex-wrap gap-2 pt-2 font-code-xs text-code-xs">
+<span class="chip text-text-primary">Python</span>
+<span class="chip text-text-primary">MCP</span>
+<span class="chip text-text-primary">LLM Tool Calling</span>
+<span class="chip text-text-primary">PostgreSQL</span>
+<span class="chip text-text-primary">BigQuery</span>
+<span class="chip text-text-primary">Parquet</span>
+<span class="chip text-text-primary">Docker</span>
+<span class="chip text-text-primary">LibreChat</span>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-4">
+<a class="btn-gradient px-4 py-2 rounded-lg text-white font-label-md text-label-md flex items-center gap-1.5" href="https://github.com/9hdzprovip/datakit-mcp-chat" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewBox="0 0 24 24" class="w-[16px] h-[16px]" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+<span>GitHub</span>
+</a>
+<button class="btn-ghost px-4 py-2 rounded-lg text-text-secondary hover:text-text-primary font-label-md text-label-md flex items-center gap-1.5" data-case="datakit" type="button">
+<span class="material-symbols-outlined text-[16px]">article</span>
+<span>View Case Study</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="rounded-xl border border-border-subtle bg-[#0D1117] p-5 sm:p-6">
+<div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">datakit-mcp-chat</span></div>
+<div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LibreChat</span><span class="font-code-xs text-code-xs text-text-muted text-right">Chat UI · one agent per dataset</span></div>
+<div class="arch-arrow"></div>
+<div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LLM</span><span class="font-code-xs text-code-xs text-text-muted text-right">Tool calling · picks metric, group, filters</span></div>
+<div class="arch-arrow"></div>
+<div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">MCP servers</span><span class="font-code-xs text-code-xs text-text-muted text-right">4 servers · SQL compiler · read-only</span></div>
+<div class="arch-arrow"></div>
+<div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">PostgreSQL 17</span><span class="font-code-xs text-code-xs text-text-muted text-right">45.5M rows · flat fact table</span></div>
+<div class="arch-arrow"></div>
+<div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">BigQuery → Parquet</span><span class="font-code-xs text-code-xs text-text-muted text-right">One-time snapshot · reproducible load</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 02 Case Study Card -->
 <div class="glass-panel p-6 sm:p-8 md:p-10">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 <!-- Content area (7 cols) -->
-<div class="lg:col-span-7 space-y-6">
+<div class="lg:col-span-7 space-y-6 lg:order-2">
 <div class="space-y-2">
-<span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">01 / FULL-STACK WEB APPLICATION</span>
+<span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">02 / FULL-STACK WEB APPLICATION</span>
 <h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">Employee Management System</h3>
 <p class="font-body-md text-body-md text-text-secondary">
                 A role-based employee management platform that supports employee records, departments, positions, monthly attendance, leave requests, payroll calculation, and account management.
@@ -807,7 +888,7 @@ Open to work
 </div>
 </div>
 <!-- Screenshot Mockup Preview (5 cols) -->
-<div class="lg:col-span-5">
+<div class="lg:col-span-5 lg:order-1">
 <div class="rounded-xl border border-border-subtle bg-[#0D1117] p-5 sm:p-6">
 <div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">employee-mgmt</span></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">React SPA</span><span class="font-code-xs text-code-xs text-text-muted text-right">Protected routes · Admin / Employee</span></div>
@@ -821,11 +902,11 @@ Open to work
 </div>
 </div>
 </div>
-<!-- Project 02 Case Study Card (Alternating layout) -->
+<!-- Project 03 Case Study Card -->
 <div class="glass-panel p-6 sm:p-8 md:p-10">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 <!-- Screenshot Mockup Preview (5 cols) - First on desktop -->
-<div class="lg:col-span-5 order-2 lg:order-1">
+<div class="lg:col-span-5 order-2 lg:order-2">
 <div class="rounded-xl border border-border-subtle bg-[#0D1117] p-5 sm:p-6">
 <div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">library-mgmt</span></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">React SPA</span><span class="font-code-xs text-code-xs text-text-muted text-right">Catalog · Borrowing · Admin</span></div>
@@ -838,9 +919,9 @@ Open to work
 </div>
 </div>
 <!-- Content area (7 cols) - Second on desktop -->
-<div class="lg:col-span-7 space-y-6 order-1 lg:order-2">
+<div class="lg:col-span-7 space-y-6 order-1 lg:order-1">
 <div class="space-y-2">
-<span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">02 / FULL-STACK WEB APPLICATION</span>
+<span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">03 / FULL-STACK WEB APPLICATION</span>
 <h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">Library Management System</h3>
 <p class="font-body-md text-body-md text-text-secondary">
                 A full-stack library application for managing books, authors, categories, users, borrow records, book availability, returns, overdue records, and notifications.
@@ -909,25 +990,25 @@ Open to work
 <span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider block">More projects</span>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 <a class="glass-panel p-6 flex flex-col gap-3 group" href="https://github.com/9hdzprovip/CNPM_quanlydancu" rel="noopener noreferrer" target="_blank">
-<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">03</span><span class="chip font-code-xs text-code-xs text-text-secondary">Course project</span></div>
+<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">04</span><span class="chip font-code-xs text-code-xs text-text-secondary">Course project</span></div>
 <h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Residential Management</h4>
 <p class="font-body-sm text-body-sm text-text-secondary flex-1">REST APIs for household and resident records, JWT auth with Admin / Team Leader / Accountant roles, and a contribution collection module. Spring Boot 3 · PostgreSQL.</p>
 <span class="font-code-xs text-code-xs text-primary flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-[16px] h-[16px]" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> View repository →</span>
 </a>
 <a class="glass-panel p-6 flex flex-col gap-3 group" href="https://github.com/9hdzprovip/OOP-Game_Bros-Crush" rel="noopener noreferrer" target="_blank">
-<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">04</span><span class="chip font-code-xs text-code-xs text-text-secondary">Course project</span></div>
+<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">05</span><span class="chip font-code-xs text-code-xs text-text-secondary">Course project</span></div>
 <h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Bros||Crush</h4>
 <p class="font-body-sm text-body-sm text-text-secondary flex-1">2D side-scrolling platform game inspired by Super Mario Bros: movement, collisions, scoring and levels. Java · LibGDX · Gradle.</p>
 <span class="font-code-xs text-code-xs text-primary flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-[16px] h-[16px]" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> View repository →</span>
 </a>
 <a class="glass-panel p-6 flex flex-col gap-3 group" href="https://github.com/bonxom/Pose_Tracking" rel="noopener noreferrer" target="_blank">
-<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">05</span><span class="chip font-code-xs text-code-xs text-text-secondary">Team project</span></div>
+<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">06</span><span class="chip font-code-xs text-code-xs text-text-secondary">Team project</span></div>
 <h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Pose Tracking</h4>
 <p class="font-body-sm text-body-sm text-text-secondary flex-1">Team project on tracking human body pose.</p>
 <span class="font-code-xs text-code-xs text-primary flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-[16px] h-[16px]" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> View repository →</span>
 </a>
 <a class="glass-panel p-6 flex flex-col gap-3 group" href="https://github.com/ArrayPowerPlay/ML_project" rel="noopener noreferrer" target="_blank">
-<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">06</span><span class="chip font-code-xs text-code-xs text-text-secondary">Team project</span></div>
+<div class="flex items-center justify-between"><span class="font-code-xs text-code-xs text-text-muted">07</span><span class="chip font-code-xs text-code-xs text-text-secondary">Team project</span></div>
 <h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">ML Project</h4>
 <p class="font-body-sm text-body-sm text-text-secondary flex-1">Team machine learning project.</p>
 <span class="font-code-xs text-code-xs text-primary flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-[16px] h-[16px]" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> View repository →</span>
@@ -1454,6 +1535,15 @@ Open to work
           ['My contribution', 'Requirements analysis, database design, backend API development, authentication, business logic, and frontend integration.'],
           ['Technical challenges', 'Designing entity relationships, implementing role-based access, validating business rules such as leave approval and payroll calculation, and importing attendance data from Excel reliably.'],
           ['What I learned', 'Layered architecture, RESTful API design, Spring Security with JWT, relational database modelling, debugging, and full-stack integration.']
+        ]
+      },
+      datakit: {
+        title: 'DAC Ads Analytics Chatbot (datakit)',
+        sections: [
+          ['Overview', 'A chatbot on LibreChat that answers questions about advertising data in plain language. It covers 45.5 million rows of Google Ads Transparency Center data (Germany, France, Spain, October 2026), loaded from public BigQuery into a local PostgreSQL database.'],
+          ['Key design decision', 'The model never writes SQL. It can only call a few flexible tools and choose from predefined metrics, groupings and filters; the MCP server compiles that choice into a read-only query. This keeps answers safe, consistent and checkable.'],
+          ['datakit', 'The same engine was generalised so that each new BigQuery dataset is described by one YAML file. It already powers three more chatbots (an e-commerce store, political ads and city bike sharing), and new datasets are onboarded with an AI-assisted Claude Code workflow.'],
+          ['What I learned', 'Designing tools for LLMs, the Model Context Protocol, building large data pipelines (BigQuery → Parquet → PostgreSQL), query compilation, checking answers against source data, and running a multi-service stack with Docker Compose.']
         ]
       },
       library: {
