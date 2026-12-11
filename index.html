@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://9hdzprovip.bbroot.com/"/>
 <meta property="og:image" content="https://github.com/9hdzprovip.png"/>
 <link rel="canonical" href="https://9hdzprovip.bbroot.com/"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 34 12 20 20 6 12Z' fill='%23F5C77A'/%3E%3Cpath d='M6 12 20 20V36L6 28Z' fill='%23F0B34E'/%3E%3Cpath d='M34 12 20 20V36L34 28Z' fill='%23C98A22'/%3E%3C/svg%3E"/>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+<link rel="apple-touch-icon" href="assets/favicon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -288,9 +289,9 @@
     .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; padding: 0 48px; }
     .side {
       position: sticky; top: 0; height: 100vh; max-height: 100vh;
-      display: flex; flex-direction: column; padding: 96px 0 56px;
+      display: flex; flex-direction: column; padding: clamp(48px, 9vh, 96px) 0 clamp(32px, 6vh, 56px);
     }
-    .nav { display: block; }
+    .nav { display: block; margin-top: 28px; }
     .side-foot { margin-top: auto; }
     .main { padding: 96px 0 96px; }
     section:first-child { padding-top: 0; }
@@ -311,6 +312,39 @@
   }
 
 
+
+  /* Ask about Chinh */
+  .askchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .askchip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font: 500 .85rem var(--sans); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s;
+  }
+  .askchip:hover { color: var(--text); border-color: var(--faint); }
+  .askchip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- 3D block cube (left column) ---------- */
+  .cube-stage { display: none; }
+  @media (min-width: 1024px) {
+    .cube-stage { display: block; position: relative; width: 170px; height: 170px; margin: 28px 0 -16px 48px; perspective: 900px; cursor: grab; }
+  }
+  .cube-rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; --gap: 27px; --s: 21px; }
+  .blk { position: absolute; transform-style: preserve-3d;
+    transform: translate3d(calc(var(--x) * var(--gap)), calc(var(--y) * var(--gap)), calc(var(--z) * var(--gap))); }
+  .blk-in { position: absolute; transform-style: preserve-3d; animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .face {
+    position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s);
+    border-radius: 4px; background: var(--fc); border: 1px solid rgba(255,255,255,.16); backface-visibility: hidden;
+  }
+  .face.f1 { transform: translateZ(calc(var(--s) / 2)); }
+  .face.f2 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .face.f3 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.82); }
+  .face.f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.82); }
+  .face.f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(1.15); }
+  .face.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.65); }
+  .blk.hot .face { box-shadow: 0 0 18px var(--fc); }
+  .cube-cap { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font: 500 .72rem var(--mono); color: var(--faint); }
+
   /* ---------- 3D effects ---------- */
   #terrain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
   .tilt3d { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
@@ -324,6 +358,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .reveal3d { opacity: 1; transform: none; }
+    .blk-in { animation: none !important; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
@@ -340,6 +375,7 @@
     <p class="role">Java Backend Developer</p>
     <p class="pitch">I build backend systems and data tools that are secure, well structured and easy for the next developer to maintain.</p>
     <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Intern and Fresher roles in Hanoi</p>
+    <div class="cube-stage" id="cubeStage" aria-hidden="true"><div class="cube-rig" id="cubeRig"></div><span class="cube-cap">drag me</span></div>
 
     <nav class="nav" aria-label="Sections">
       <ol>
@@ -377,30 +413,29 @@
     <section id="about" aria-label="About">
       <div class="prose">
         <p>I'm a Computer Science student at <a href="https://hust.edu.vn" target="_blank" rel="noopener noreferrer">Hanoi University of Science and Technology</a>. Most of my work lives on the server side: REST APIs with <b>Java 17</b> and <b>Spring Boot 3</b>, PostgreSQL schemas designed for reporting, and authentication with Spring Security and JWT.</p>
-        <p>Recently I've been connecting large language models to real data. <b>Datakit</b> lets you ask a dataset questions in plain language: the model only chooses what to measure, and my server writes the SQL. Below is what one question looks like on its way through the system.</p>
+        <p>Recently I've been connecting large language models to real data. <b>Datakit</b> lets you ask a dataset questions in plain language: the model only chooses what to measure, and my server writes the SQL. The box below borrows that idea: ask it about me.</p>
       </div>
 
-      <figure class="trace tilt3d" aria-label="How a question travels through Datakit">
+      <figure class="trace tilt3d" aria-label="Ask a question about Chinh">
         <div class="trace-head">
-          <span><strong>Ask Datakit</strong><span class="trace-kind"> · request trace</span></span>
+          <span><strong>Ask about Chinh</strong><span class="trace-kind"> · request trace</span></span>
           <button class="replay" id="replay" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             Replay
           </button>
         </div>
         <div class="trace-body">
-          <p class="question"><span id="qText">Who were the top advertisers in Germany in October 2026?</span><span class="caret" aria-hidden="true"></span></p>
-          <ol class="spans">
-            <li class="span run" style="--start:0%;--len:100%;--c:var(--faint)"><span class="span-name">librechat<small>chat request</small></span><span class="lane"><span class="bar"></span></span></li>
-            <li class="span run" style="--start:3%;--len:30%;--c:var(--blue)"><span class="span-name">llm.tool_call<small>ads_stats tool</small></span><span class="lane"><span class="bar"></span></span></li>
-            <li class="span run" style="--start:34%;--len:6%;--c:var(--accent)"><span class="span-name">mcp.compile_sql<small>read-only SELECT</small></span><span class="lane"><span class="bar"></span></span></li>
-            <li class="span run" style="--start:40%;--len:42%;--c:var(--green)"><span class="span-name">postgres.query<small>45.5M rows of ad data</small></span><span class="lane"><span class="bar"></span></span></li>
-            <li class="span run" style="--start:83%;--len:17%;--c:var(--blue)"><span class="span-name">llm.answer<small>writes the reply</small></span><span class="lane"><span class="bar"></span></span></li>
-          </ol>
-          <p class="answer show" id="answer">Booking.com, Idealo and Amazon led the German market that month.</p>
+          <div class="askchips" role="group" aria-label="Questions">
+            <button class="askchip" type="button" data-q="0" aria-pressed="true">What does he build?</button>
+            <button class="askchip" type="button" data-q="1" aria-pressed="false">Which stack?</button>
+            <button class="askchip" type="button" data-q="2" aria-pressed="false">Open to work?</button>
+          </div>
+          <p class="question"><span id="qText"></span><span class="caret" aria-hidden="true"></span></p>
+          <ol class="spans" id="spans"></ol>
+          <p class="answer" id="answer" aria-live="polite"></p>
         </div>
       </figure>
-      <p class="trace-note">Bars show the order and rough share of time for each step. The model never sees or writes SQL.</p>
+      <p class="trace-note">Pick a question. Each bar is one step this page takes to answer, in order.</p>
     </section>
 
     <section id="projects">
@@ -734,30 +769,100 @@
     items.forEach((el, i) => { el.classList.add('reveal3d'); ro.observe(el); });
   }
 
-  // Request trace
-  const qText = document.getElementById('qText');
-  const spans = [...document.querySelectorAll('.span')];
-  const answer = document.getElementById('answer');
-  const question = qText.textContent;
-  let timers = [];
-  function playTrace() {
+  // ===== Ask about Chinh: question -> trace -> answer =====
+  const QA = [
+    { q: 'What does Chinh build?',
+      spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['profile.read', 'about + résumé', 4, 22, 'blue'],
+              ['projects.search', '5 projects found', 27, 34, 'green'], ['rank.relevance', 'backend first', 62, 12, 'accent'], ['answer.write', 'short reply', 76, 24, 'blue']],
+      a: 'Backend systems and data tools: REST APIs with Spring Boot and PostgreSQL, and Datakit, an engine that turns any dataset into a chatbot.' },
+    { q: 'Which stack does he use?',
+      spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['skills.lookup', '4 groups', 5, 28, 'green'],
+              ['resume.read', 'cv/LeDucChinh_CV.pdf', 34, 30, 'blue'], ['dedupe.merge', 'by area', 65, 9, 'accent'], ['answer.write', 'short reply', 75, 25, 'blue']],
+      a: 'Java 17 and Spring Boot 3 with PostgreSQL day to day; Python, MCP and BigQuery for data work; Docker and Git for shipping.' },
+    { q: 'Is he open to work?',
+      spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['status.check', 'open to work', 4, 18, 'green'],
+              ['location.match', 'Hanoi, Vietnam', 24, 16, 'accent'], ['contact.attach', 'email + résumé', 42, 30, 'blue'], ['answer.write', 'short reply', 74, 26, 'blue']],
+      a: 'Yes: he is looking for a Java Backend Intern or Fresher role in Hanoi. The email and résumé are in the Contact section.' }
+  ];
+  const qText = document.getElementById('qText'), spansEl = document.getElementById('spans'), answer = document.getElementById('answer');
+  const chips = [...document.querySelectorAll('.askchip')];
+  let current = 0, timers = [];
+  function buildSpans(item) {
+    spansEl.innerHTML = '';
+    item.spans.forEach(([name, sub, start, len, color]) => {
+      const li = document.createElement('li');
+      li.className = 'span';
+      li.style.cssText = `--start:${start}%;--len:${len}%;--c:var(--${color})`;
+      li.innerHTML = '<span class="span-name"></span><span class="lane"><span class="bar"></span></span>';
+      li.firstChild.append(name);
+      const small = document.createElement('small'); small.textContent = sub; li.firstChild.append(small);
+      spansEl.append(li);
+    });
+  }
+  function ask(i, animate) {
+    current = i;
+    chips.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
     timers.forEach(clearTimeout); timers = [];
-    spans.forEach((s) => s.classList.remove('run'));
+    const item = QA[i];
+    buildSpans(item);
+    const spans = [...spansEl.children];
+    answer.textContent = item.a;
+    if (!animate) { qText.textContent = item.q; spans.forEach((s) => s.classList.add('run')); answer.classList.add('show'); return; }
     answer.classList.remove('show');
     qText.textContent = '';
-    let i = 0;
+    let n = 0;
     const type = () => {
-      qText.textContent = question.slice(0, ++i);
-      if (i < question.length) timers.push(setTimeout(type, 22));
+      qText.textContent = item.q.slice(0, ++n);
+      if (n < item.q.length) timers.push(setTimeout(type, 24));
       else spans.forEach((s, k) => timers.push(setTimeout(() => {
         s.classList.add('run');
+        cubePulse(k);
         if (k === spans.length - 1) timers.push(setTimeout(() => answer.classList.add('show'), 650));
-      }, 250 + k * 420)));
+      }, 220 + k * 380)));
     };
-    timers.push(setTimeout(type, 400));
+    timers.push(setTimeout(type, 250));
   }
-  document.getElementById('replay').addEventListener('click', playTrace);
-  if (!reduceMotion) playTrace();
+  chips.forEach((c, k) => c.addEventListener('click', () => ask(k, !reduceMotion)));
+  document.getElementById('replay').addEventListener('click', () => ask(current, !reduceMotion));
+
+  // ===== 3D block cube: 27 blocks, auto-rotates, follows drag, spreads on scroll =====
+  const rig = document.getElementById('cubeRig'), stage = document.getElementById('cubeStage');
+  const blocks = [];
+  const layerColor = ['var(--accent)', 'var(--blue)', 'var(--green)'];
+  for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) {
+    const b = document.createElement('div');
+    b.className = 'blk';
+    b.style.cssText = `--x:${x};--y:${y};--z:${z}`;
+    const inner = document.createElement('div');
+    inner.className = 'blk-in';
+    inner.style.cssText = `--fc:${layerColor[y + 1]};--d:${((x + 1) * .18 + (z + 1) * .12 + (y + 1) * .08).toFixed(2)}s`;
+    for (let f = 1; f <= 6; f++) { const face = document.createElement('i'); face.className = 'face f' + f; inner.append(face); }
+    b.append(inner); rig.append(b); blocks.push({ el: b, x, y, z });
+  }
+  function cubePulse(k) {   // light up one layer per trace step
+    const layer = (k % 3) - 1;
+    blocks.forEach((b) => b.el.classList.toggle('hot', b.y === layer));
+    clearTimeout(cubePulse.t); cubePulse.t = setTimeout(() => blocks.forEach((b) => b.el.classList.remove('hot')), 500);
+  }
+  let rotY = -35, rotX = -24, vY = .25, dragging = false, lx = 0, ly = 0, hoverX = 0, hoverY = 0;
+  stage.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
+  stage.addEventListener('pointermove', (e) => {
+    if (dragging) { vY = (e.clientX - lx) * .4; rotY += vY; rotX = Math.max(-70, Math.min(20, rotX - (e.clientY - ly) * .4)); lx = e.clientX; ly = e.clientY; }
+  });
+  const stopDrag = () => { dragging = false; stage.style.cursor = ''; };
+  stage.addEventListener('pointerup', stopDrag); stage.addEventListener('pointercancel', stopDrag);
+  addEventListener('pointermove', (e) => { hoverX = e.clientX / innerWidth - .5; hoverY = e.clientY / innerHeight - .5; }, { passive: true });
+  function cubeFrame() {
+    if (!dragging) { vY += (.25 - vY) * .03; rotY += vY; }
+    const doc = document.documentElement, prog = Math.min(1, scrollY / Math.max(1, doc.scrollHeight - innerHeight));
+    const gap = 27 + Math.sin(prog * Math.PI) * 22;            // blocks drift apart mid-page, regroup at the end
+    rig.style.setProperty('--gap', gap.toFixed(1) + 'px');
+    rig.style.transform = `rotateX(${(rotX - hoverY * 12).toFixed(2)}deg) rotateY(${(rotY + hoverX * 20).toFixed(2)}deg) rotateZ(${(prog * 90).toFixed(1)}deg)`;
+  }
+  if (reduceMotion) cubeFrame();
+  else (function loop() { if (!document.hidden && getComputedStyle(stage).display !== 'none') cubeFrame(); requestAnimationFrame(loop); })();
+
+  ask(0, !reduceMotion);
 </script>
 </body>
 </html>
