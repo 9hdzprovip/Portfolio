@@ -572,7 +572,7 @@ Right now I'm going deeper into <b class="text-text-primary font-semibold">Docke
 <li class="flex items-start gap-3">
 <span class="about-icon shrink-0"><span class="material-symbols-outlined text-[20px]">construction</span></span>
 <div><p class="font-label-md text-[15px] font-semibold text-text-primary">Building</p>
-<p class="font-body-sm text-body-sm text-text-secondary">datakit: turning more BigQuery datasets into chatbots with LLM tool calling and MCP.</p></div>
+<p class="font-body-sm text-body-sm text-text-secondary">Datakit: turning more BigQuery datasets into chatbots with LLM tool calling and MCP.</p></div>
 </li>
 <li class="flex items-start gap-3">
 <span class="about-icon shrink-0"><span class="material-symbols-outlined text-[20px]">school</span></span>
@@ -738,7 +738,7 @@ Open to work
 <div class="lg:col-span-7 space-y-6">
 <div class="space-y-2">
 <span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">01 / LLM · MCP · DATA ENGINEERING</span>
-<h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">datakit — Chat with Any Dataset</h3>
+<h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">Datakit — Chat with Any Dataset</h3>
 <p class="font-body-md text-body-md text-text-secondary">
                 An engine that turns any BigQuery dataset into a chatbot answering questions in plain language. Each dataset is described by a single YAML file; the LLM only picks predefined metrics, groupings and filters through tool calling, and an MCP server compiles them into read-only SQL on PostgreSQL. It started as an ads analytics chatbot over <b class="text-text-primary font-semibold">45.5 million rows</b> of Google Ads data and now powers chatbots for four datasets.
               </p>
@@ -799,7 +799,7 @@ Open to work
 </div>
 <div class="lg:col-span-5">
 <div class="rounded-xl border border-border-subtle bg-[#0D1117] p-5 sm:p-6">
-<div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">datakit</span></div>
+<div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">Datakit</span></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LibreChat</span><span class="font-code-xs text-code-xs text-text-muted text-right">Chat UI · one agent per dataset</span></div>
 <div class="arch-arrow"></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LLM</span><span class="font-code-xs text-code-xs text-text-muted text-right">Tool calling · picks metric, group, filters</span></div>
@@ -1538,7 +1538,7 @@ Open to work
         ]
       },
       datakit: {
-        title: 'datakit — Chat with Any Dataset',
+        title: 'Datakit — Chat with Any Dataset',
         sections: [
           ['Overview', 'An engine for building chatbots on LibreChat that answer questions about a dataset in plain language. Data is pulled once from BigQuery, stored as Parquet and loaded into a local PostgreSQL database; each dataset is described by a single YAML file.'],
           ['Key design decision', 'The model never writes SQL. It can only call a few flexible tools and choose from predefined metrics, groupings and filters; the MCP server compiles that choice into a read-only query. This keeps answers safe, consistent and checkable.'],
