@@ -738,9 +738,9 @@ Open to work
 <div class="lg:col-span-7 space-y-6">
 <div class="space-y-2">
 <span class="font-code-xs text-code-xs text-primary font-semibold tracking-wider uppercase">01 / LLM · MCP · DATA ENGINEERING</span>
-<h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">DAC Ads Analytics Chatbot</h3>
+<h3 class="font-headline-md text-headline-md sm:text-headline-lg text-text-primary">datakit — Chat with Any Dataset</h3>
 <p class="font-body-md text-body-md text-text-secondary">
-                A chatbot that answers natural-language questions over 45.5 million rows of Google Ads Transparency data. The model only chooses predefined metrics, groupings and filters; an MCP server turns that choice into a read-only SQL query on PostgreSQL. The engine was then generalised into <b class="text-text-primary font-semibold">datakit</b>, which turns any BigQuery dataset into a chatbot from one YAML file.
+                An engine that turns any BigQuery dataset into a chatbot answering questions in plain language. Each dataset is described by a single YAML file; the LLM only picks predefined metrics, groupings and filters through tool calling, and an MCP server compiles them into read-only SQL on PostgreSQL. It started as an ads analytics chatbot over <b class="text-text-primary font-semibold">45.5 million rows</b> of Google Ads data and now powers chatbots for four datasets.
               </p>
 </div>
 <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-md bg-card-elevated border border-border-subtle font-code-xs text-code-xs text-text-primary">
@@ -756,15 +756,15 @@ Open to work
 </li>
 <li class="flex items-start gap-2">
 <span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
-<span>45.5M-row pipeline: BigQuery → Parquet → PostgreSQL</span>
+<span>Scales to 45.5M rows: BigQuery → Parquet → PostgreSQL</span>
 </li>
 <li class="flex items-start gap-2">
 <span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
-<span>datakit: new dataset chatbot from a single YAML file</span>
+<span>New dataset chatbot from a single YAML file</span>
 </li>
 <li class="flex items-start gap-2">
 <span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
-<span>3 extra chatbots: e-commerce, political ads, bike sharing</span>
+<span>4 chatbots: ads, e-commerce, political ads, bike sharing</span>
 </li>
 <li class="flex items-start gap-2">
 <span class="material-symbols-outlined text-[16px] text-primary mt-0.5">check_circle</span>
@@ -799,7 +799,7 @@ Open to work
 </div>
 <div class="lg:col-span-5">
 <div class="rounded-xl border border-border-subtle bg-[#0D1117] p-5 sm:p-6">
-<div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">datakit-mcp-chat</span></div>
+<div class="flex items-center justify-between mb-4"><span class="font-code-xs text-code-xs text-text-muted uppercase tracking-wider">System architecture</span><span class="font-code-xs text-code-xs text-primary">datakit</span></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LibreChat</span><span class="font-code-xs text-code-xs text-text-muted text-right">Chat UI · one agent per dataset</span></div>
 <div class="arch-arrow"></div>
 <div class="arch-node flex items-center justify-between gap-3"><span class="font-code-sm text-code-sm text-text-primary">LLM</span><span class="font-code-xs text-code-xs text-text-muted text-right">Tool calling · picks metric, group, filters</span></div>
@@ -1538,11 +1538,11 @@ Open to work
         ]
       },
       datakit: {
-        title: 'DAC Ads Analytics Chatbot (datakit)',
+        title: 'datakit — Chat with Any Dataset',
         sections: [
-          ['Overview', 'A chatbot on LibreChat that answers questions about advertising data in plain language. It covers 45.5 million rows of Google Ads Transparency Center data (Germany, France, Spain, October 2026), loaded from public BigQuery into a local PostgreSQL database.'],
+          ['Overview', 'An engine for building chatbots on LibreChat that answer questions about a dataset in plain language. Data is pulled once from BigQuery, stored as Parquet and loaded into a local PostgreSQL database; each dataset is described by a single YAML file.'],
           ['Key design decision', 'The model never writes SQL. It can only call a few flexible tools and choose from predefined metrics, groupings and filters; the MCP server compiles that choice into a read-only query. This keeps answers safe, consistent and checkable.'],
-          ['datakit', 'The same engine was generalised so that each new BigQuery dataset is described by one YAML file. It already powers three more chatbots (an e-commerce store, political ads and city bike sharing), and new datasets are onboarded with an AI-assisted Claude Code workflow.'],
+          ['From one chatbot to many', 'It began as an ads analytics chatbot over 45.5 million rows of Google Ads Transparency Center data (Germany, France, Spain). The engine was then generalised and now also powers chatbots for an e-commerce store, political ads and city bike sharing. New datasets are onboarded with an AI-assisted Claude Code workflow.'],
           ['What I learned', 'Designing tools for LLMs, the Model Context Protocol, building large data pipelines (BigQuery → Parquet → PostgreSQL), query compilation, checking answers against source data, and running a multi-service stack with Docker Compose.']
         ]
       },
