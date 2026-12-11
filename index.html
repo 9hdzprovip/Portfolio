@@ -367,6 +367,28 @@
   /* ---------- Birds ---------- */
   #birds { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
+
+  /* ---------- Custom cursor (fine pointers only) ---------- */
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  .cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+  .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); }
+  .cur-ring {
+    width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    display: flex; align-items: center; justify-content: center;
+    font: 600 9px var(--mono); letter-spacing: .06em; color: var(--accent-ink);
+  }
+  .cur-ring span { transform: scale(var(--inv, 1)); opacity: 0; transition: opacity .2s; }
+  .cur-ring .ring-bg { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .25s; }
+  html.cur-on .cur-dot, html.cur-on .cur-ring { opacity: 1; }
+  html.cur-link .cur-ring .ring-bg { opacity: .16; transform: scale(1); }
+  html.cur-drag .cur-ring .ring-bg { opacity: 1; transform: scale(1); }
+  html.cur-drag .cur-ring span { opacity: 1; }
+  html.cur-drag .cur-dot { opacity: 0; }
+  .cur-spark { position: fixed; z-index: 99; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; pointer-events: none;
+    background: var(--c); animation: spark .6s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes spark { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
   /* ---------- 3D effects ---------- */
   #terrain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
   .tilt3d { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
@@ -646,6 +668,8 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div aria-hidden="true" class="cur-ring" id="curRing"><i class="ring-bg"></i><span>DRAG</span></div>
+<div aria-hidden="true" class="cur-dot" id="curDot"></div>
 
 <script>
   /* ====== EDIT YOUR INFO HERE ======
@@ -718,6 +742,46 @@
   }
 
 
+
+
+  // ===== Custom cursor: dot + lagging ring, grows on links, sparks on click =====
+  (function cursor() {
+    if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const html = document.documentElement, dot = document.getElementById('curDot'), ring = document.getElementById('curRing');
+    html.classList.add('has-cursor');
+    let x = -100, y = -100, rx = -100, ry = -100, scale = 1, target = 1;
+    addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY; html.classList.add('cur-on');
+      const t = e.target.closest ? e.target : null;
+      const onCube = t && t.closest('#cubeStage');
+      const onLink = t && t.closest('a, button, summary, .askchip, .chip, .ch');
+      html.classList.toggle('cur-drag', !!onCube);
+      html.classList.toggle('cur-link', !!onLink && !onCube);
+      target = onCube ? 1.5 : onLink ? 1.7 : 1;
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => html.classList.remove('cur-on'));
+    addEventListener('blur', () => html.classList.remove('cur-on'));
+    addEventListener('pointerdown', (e) => {
+      scale *= .7;
+      const colors = ['var(--accent)', 'var(--blue)', 'var(--green)'];
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2 + Math.random() * .4, d = 22 + Math.random() * 26;
+        const sp = document.createElement('i');
+        sp.className = 'cur-spark';
+        sp.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;--c:${colors[i % 3]}`;
+        document.body.append(sp);
+        sp.addEventListener('animationend', () => sp.remove());
+      }
+    });
+    (function loop() {
+      rx += (x - rx) * .18; ry += (y - ry) * .18;
+      scale += (target - scale) * .15;
+      dot.style.transform = `translate(${x}px, ${y}px)`;
+      ring.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      ring.style.setProperty('--inv', (1 / scale).toFixed(3));
+      requestAnimationFrame(loop);
+    })();
+  })();
 
   // ===== Animated name: 3D flip-in, periodic wave, pop on hover =====
   (function nameFx() {
