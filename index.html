@@ -447,7 +447,7 @@
       </button>
       <a class="cv-btn" data-config="cv" href="#" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        Résumé
+        CV
       </a>
     </div>
   </header>
@@ -658,7 +658,7 @@
         </button>
         <a class="btn primary" data-config="cv" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          Download résumé
+          Download CV
         </a>
         <a class="btn" data-config="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -941,17 +941,17 @@
   // ===== Ask about Chinh: question -> trace -> answer =====
   const QA = [
     { q: 'What does Chinh build?',
-      spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['profile.read', 'about + résumé', 4, 22, 'blue'],
+      spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['profile.read', 'about + CV', 4, 22, 'blue'],
               ['projects.search', '5 projects found', 27, 34, 'green'], ['rank.relevance', 'backend first', 62, 12, 'accent'], ['answer.write', 'short reply', 76, 24, 'blue']],
       a: 'Backend systems and data tools: REST APIs with Spring Boot and PostgreSQL, and Datakit, an engine that turns any dataset into a chatbot.' },
     { q: 'Which stack does he use?',
       spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['skills.lookup', '4 groups', 5, 28, 'green'],
-              ['resume.read', 'cv/LeDucChinh_CV.pdf', 34, 30, 'blue'], ['dedupe.merge', 'by area', 65, 9, 'accent'], ['answer.write', 'short reply', 75, 25, 'blue']],
+              ['cv.read', 'cv/LeDucChinh_CV.pdf', 34, 30, 'blue'], ['dedupe.merge', 'by area', 65, 9, 'accent'], ['answer.write', 'short reply', 75, 25, 'blue']],
       a: 'Java 17 and Spring Boot 3 with PostgreSQL day to day; Python, MCP and BigQuery for data work; Docker and Git for shipping.' },
     { q: 'Is he open to work?',
       spans: [['portfolio.ask', 'your question', 0, 100, 'faint'], ['status.check', 'open to work', 4, 18, 'green'],
-              ['location.match', 'Hanoi, Vietnam', 24, 16, 'accent'], ['contact.attach', 'email + résumé', 42, 30, 'blue'], ['answer.write', 'short reply', 74, 26, 'blue']],
-      a: 'Yes: he is looking for a Java Backend Intern or Fresher role in Hanoi. The email and résumé are in the Contact section.' }
+              ['location.match', 'Hanoi, Vietnam', 24, 16, 'accent'], ['contact.attach', 'email + CV', 42, 30, 'blue'], ['answer.write', 'short reply', 74, 26, 'blue']],
+      a: 'Yes: he is looking for a Java Backend Intern or Fresher role in Hanoi. The email and CV are in the Contact section.' }
   ];
   const qText = document.getElementById('qText'), spansEl = document.getElementById('spans'), answer = document.getElementById('answer');
   const chips = [...document.querySelectorAll('.askchip')];
