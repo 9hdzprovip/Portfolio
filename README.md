@@ -4,6 +4,19 @@ Personal portfolio of **Le Duc Chinh**, Java Backend Developer and Computer Scie
 
 🌐 Live: **https://9hdzprovip.bbroot.com**
 
+<a href="https://9hdzprovip.bbroot.com">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="design/home-light.webp" />
+    <img src="design/home-dark.webp" width="100%" alt="Portfolio home page" />
+  </picture>
+</a>
+
+## Features
+- **Ask about Chinh:** pick a question and watch the answer go through an animated request trace, the same idea as the Datakit project.
+- **Projects:** each entry links to its repository, and the larger ones expand to show what I built.
+- **Light and dark theme:** follows the system setting, with a manual toggle.
+- **CV download** and one-click email copy.
+
 ## Stack
 Single static page: hand-written HTML, CSS and vanilla JavaScript (no framework, no build step), IBM Plex fonts, deployed with GitHub Pages under a custom domain (`CNAME`). Two-column layout with a sticky sidebar, light/dark theme and an animated request trace of the Datakit project.
 
@@ -22,5 +35,7 @@ Any empty value hides the related button, so the page never shows broken links o
 ```
 index.html   # the website
 CNAME        # custom domain for GitHub Pages
-design/      # original Stitch prompt, design tokens and reference screenshot
+assets/      # favicon and technology icons
+cv/          # CV (PDF)
+design/      # README screenshots, original Stitch prompt, design tokens and reference screenshot
 ```
