@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- the cube from the page, one colour per face -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1C2A45"/>
-      <stop offset="1" stop-color="#0B1220"/>
-    </linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCB70"/><stop offset="1" stop-color="#EFA534"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset="1" stop-color="#3F78E0"/></linearGradient>
+    <linearGradient id="r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FD497"/><stop offset="1" stop-color="#1F9A5C"/></linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-  <!-- three trace spans, like the request trace on the page -->
-  <rect x="9" y="10" width="46" height="12" rx="6" fill="#7FB0FF"/>
-  <rect x="19" y="26" width="26" height="12" rx="6" fill="#F0B34E"/>
-  <rect x="29" y="42" width="26" height="12" rx="6" fill="#67D39A"/>
+  <g stroke-width="4" stroke-linejoin="round">
+    <path d="M32 4.5 55.5 17.5 32 30.5 8.5 17.5Z" fill="url(#t)" stroke="url(#t)"/>
+    <path d="M6 23.5 29 36.3V59.5L6 46.7Z" fill="url(#l)" stroke="url(#l)"/>
+    <path d="M58 23.5 35 36.3V59.5L58 46.7Z" fill="url(#r)" stroke="url(#r)"/>
+  </g>
 </svg>
