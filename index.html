@@ -219,6 +219,11 @@
     padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 500;
     color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent);
   }
+  .project .shot {
+    width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; margin-top: 16px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); transition: border-color .25s ease;
+  }
+  .project:hover .shot { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .project details { position: relative; z-index: 2; margin-top: 12px; }
   .project summary {
     display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
@@ -491,6 +496,7 @@
             <h3><a href="https://github.com/9hdzprovip/datakit-mcp-chat" target="_blank" rel="noopener noreferrer">Datakit — chat with any dataset<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="featured-tag">Featured</span></h3>
             <p>An engine that turns a BigQuery dataset into a chatbot from a single YAML file. The language model picks metrics, groupings and filters through tool calling; an MCP server compiles them into read-only PostgreSQL queries. It started as an ads analytics chatbot over 45.5 million rows and now runs four chatbots.</p>
             <ul class="tags"><li>Python</li><li>MCP</li><li>LLM tool calling</li><li>PostgreSQL</li><li>BigQuery</li><li>Docker</li><li>LibreChat</li></ul>
+            <img class="shot" src="assets/projects/datakit.webp" alt="Chatbot answering a question about the top advertisers in Germany with a ranked table" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
               <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
               <ul>
@@ -506,16 +512,17 @@
         <li class="project tilt3d">
           <span class="when">2025</span>
           <div>
-            <h3><a href="https://github.com/9hdzprovip/Employee-management-system-back-end" target="_blank" rel="noopener noreferrer">Employee management system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+            <h3><a href="https://github.com/9hdzprovip/employee-management-system" target="_blank" rel="noopener noreferrer">Employee management system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>Backend for a small business: employee records, departments, monthly attendance, leave requests and payroll, with role-based access for admins and employees.</p>
             <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Apache POI</li><li>React</li></ul>
+            <img class="shot" src="assets/projects/employee.webp" alt="Monthly overview with total payroll, attendance and payroll steps" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
               <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
               <ul>
                 <li>REST APIs organised as Controller, Service and Repository layers.</li>
                 <li>Monthly attendance and salary workflows linked by employee, with consistent business rules.</li>
                 <li>Normalised PostgreSQL schema with queries tuned for CRUD and reporting.</li>
-                <li>Excel import and export with Apache POI for faster HR data entry. <a href="https://github.com/9hdzprovip/Employee_management-system-front-end" target="_blank" rel="noopener noreferrer">Frontend repository</a></li>
+                <li>Excel import and export with Apache POI for faster HR data entry.</li>
               </ul>
             </details>
           </div>
@@ -523,9 +530,10 @@
         <li class="project tilt3d">
           <span class="when">2025</span>
           <div>
-            <h3><a href="https://github.com/9hdzprovip/CNPM_quanlydancu" target="_blank" rel="noopener noreferrer">Residential population management<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+            <h3><a href="https://github.com/9hdzprovip/resident-management-system" target="_blank" rel="noopener noreferrer">Residential population management<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>REST APIs for household and resident records, with JWT authentication and separate permissions for admins, team leaders and accountants.</p>
             <ul class="tags"><li>Spring Boot 3</li><li>Spring Security</li><li>JWT</li><li>Hibernate</li><li>PostgreSQL</li></ul>
+            <img class="shot" src="assets/projects/resident.webp" alt="Fee collection screen showing which households have paid" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
               <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
               <ul>
@@ -539,17 +547,19 @@
         <li class="project tilt3d">
           <span class="when"></span>
           <div>
-            <h3><a href="https://github.com/9hdzprovip/library-management" target="_blank" rel="noopener noreferrer">Library management system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+            <h3><a href="https://github.com/9hdzprovip/library-management-system" target="_blank" rel="noopener noreferrer">Library management system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>Full-stack app for books, authors, categories and borrow records, keeping availability correct across borrowing, returns and overdue items.</p>
             <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>PostgreSQL</li><li>React</li></ul>
+            <img class="shot" src="assets/projects/library.webp" alt="Book catalog with covers, filters and available copies" width="1280" height="720" loading="lazy" decoding="async"/>
           </div>
         </li>
         <li class="project tilt3d">
           <span class="when">2024</span>
           <div>
-            <h3><a href="https://github.com/9hdzprovip/OOP-Game_Bros-Crush" target="_blank" rel="noopener noreferrer">Bros Crush, a 2D platform game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+            <h3><a href="https://github.com/9hdzprovip/bros-crush-platformer" target="_blank" rel="noopener noreferrer">Bros Crush, a 2D platform game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>Side-scrolling platformer inspired by Super Mario Bros, built for the object-oriented programming course: movement, collisions, scoring and levels.</p>
             <ul class="tags"><li>Java</li><li>LibGDX</li><li>Gradle</li></ul>
+            <img class="shot" src="assets/projects/bros-crush.webp" alt="Knight facing a goblin in the game" width="1280" height="720" loading="lazy" decoding="async"/>
           </div>
         </li>
       </ol>
