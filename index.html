@@ -210,10 +210,6 @@
   .project:hover h3 { color: var(--accent); }
   .project:hover h3 svg { transform: translate(2px, -2px); }
   .project p { margin: 4px 0 0; max-width: 64ch; }
-  .project .featured-tag {
-    display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; vertical-align: 2px;
-    font-size: .72rem; font-weight: 500; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
   .tags li {
     padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 500;
@@ -332,6 +328,7 @@
   @media (min-width: 1024px) {
     .cube-stage { display: block; position: relative; width: 170px; height: 170px; margin: 28px 0 -16px 48px; perspective: 900px; cursor: grab; }
   }
+  .cube-gl { position: absolute; left: 50%; top: 50%; width: 500px; height: 500px; transform: translate(-50%, -50%); pointer-events: none; }
   .cube-rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; --gap: 27px; --s: 21px; }
   .blk { position: absolute; transform-style: preserve-3d;
     transform: translate3d(calc(var(--x) * var(--gap)), calc(var(--y) * var(--gap)), calc(var(--z) * var(--gap))); }
@@ -349,6 +346,7 @@
   .face.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.65); }
   .blk.hot .face { box-shadow: 0 0 18px var(--fc); }
   .cube-cap { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font: 500 .72rem var(--mono); color: var(--faint); }
+  @media (max-height: 740px) { .cube-cap { display: none; } }
 
 
   /* ---------- Animated name ---------- */
@@ -424,7 +422,7 @@
     <p class="role">Java Backend Developer</p>
     <p class="pitch">I build backend systems and data tools that are secure, well structured and easy for the next developer to maintain.</p>
     <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Intern and Fresher roles in Hanoi</p>
-    <div class="cube-stage" id="cubeStage" aria-hidden="true"><div class="cube-rig" id="cubeRig"></div><span class="cube-cap">drag me</span></div>
+    <div class="cube-stage" id="cubeStage" aria-hidden="true"><div class="cube-rig" id="cubeRig"></div><span class="cube-cap">drag or click me</span></div>
 
     <nav class="nav" aria-label="Sections">
       <ol>
@@ -493,7 +491,7 @@
         <li class="project tilt3d">
           <span class="when">2026</span>
           <div>
-            <h3><a href="https://github.com/9hdzprovip/datakit-mcp-chat" target="_blank" rel="noopener noreferrer">Datakit — chat with any dataset<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="featured-tag">Featured</span></h3>
+            <h3><a href="https://github.com/9hdzprovip/datakit-mcp-chat" target="_blank" rel="noopener noreferrer">Datakit — chat with any dataset<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>An engine that turns a BigQuery dataset into a chatbot from a single YAML file. The language model picks metrics, groupings and filters through tool calling; an MCP server compiles them into read-only PostgreSQL queries. It started as an ads analytics chatbot over 45.5 million rows and now runs four chatbots.</p>
             <ul class="tags"><li>Python</li><li>MCP</li><li>LLM tool calling</li><li>PostgreSQL</li><li>BigQuery</li><li>Docker</li><li>LibreChat</li></ul>
             <img class="shot" src="assets/projects/datakit.webp" alt="Chatbot answering a question about the top advertisers in Germany with a ranked table" width="1280" height="720" loading="lazy" decoding="async"/>
@@ -681,6 +679,7 @@
 <div aria-hidden="true" class="cur-ring" id="curRing"><i class="ring-bg"></i><span>DRAG</span></div>
 <div aria-hidden="true" class="cur-dot" id="curDot"></div>
 
+<script src="assets/scene.js"></script>
 <script>
   /* ====== EDIT YOUR INFO HERE ======
      Leave a value empty ("") to hide the related link. */
@@ -875,8 +874,9 @@
     (function loop() { if (!document.hidden) step(); requestAnimationFrame(loop); })();
   })();
 
-  // ===== 3D data terrain background (pure canvas) =====
+  // ===== 3D data terrain background: WebGL (assets/scene.js), canvas version as fallback =====
   (function terrain() {
+    if (window.scene3d && scene3d.terrain(document.getElementById('terrain'))) return;
     const cv = document.getElementById('terrain'), ctx = cv.getContext('2d');
     const COLS = 56, ROWS = 30;
     let W, H, dpr, mx = 0, my = 0, tx = 0, ty = 0, scrollY0 = 0;
@@ -1004,11 +1004,12 @@
   chips.forEach((c, k) => c.addEventListener('click', () => ask(k, !reduceMotion)));
   document.getElementById('replay').addEventListener('click', () => ask(current, !reduceMotion));
 
-  // ===== 3D block cube: 27 blocks, auto-rotates, follows drag, spreads on scroll =====
+  // ===== 3D block cube: WebGL (assets/scene.js), CSS version below as fallback =====
   const rig = document.getElementById('cubeRig'), stage = document.getElementById('cubeStage');
+  const cube3d = window.scene3d ? scene3d.cube(stage) : null;
   const blocks = [];
   const layerColor = ['var(--accent)', 'var(--blue)', 'var(--green)'];
-  for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) {
+  if (!cube3d) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) {
     const b = document.createElement('div');
     b.className = 'blk';
     b.style.cssText = `--x:${x};--y:${y};--z:${z}`;
@@ -1019,6 +1020,7 @@
     b.append(inner); rig.append(b); blocks.push({ el: b, x, y, z });
   }
   function cubePulse(k) {   // light up one layer per trace step
+    if (cube3d) { cube3d.pulse(k); return; }
     const layer = (k % 3) - 1;
     blocks.forEach((b) => b.el.classList.toggle('hot', b.y === layer));
     clearTimeout(cubePulse.t); cubePulse.t = setTimeout(() => blocks.forEach((b) => b.el.classList.remove('hot')), 500);
@@ -1038,7 +1040,8 @@
     rig.style.setProperty('--gap', gap.toFixed(1) + 'px');
     rig.style.transform = `rotateX(${(rotX - hoverY * 12).toFixed(2)}deg) rotateY(${(rotY + hoverX * 20).toFixed(2)}deg) rotateZ(${(prog * 90).toFixed(1)}deg)`;
   }
-  if (reduceMotion) cubeFrame();
+  if (cube3d) rig.remove();
+  else if (reduceMotion) cubeFrame();
   else (function loop() { if (!document.hidden && getComputedStyle(stage).display !== 'none') cubeFrame(); requestAnimationFrame(loop); })();
 
   ask(0, !reduceMotion);
