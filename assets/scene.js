@@ -64,7 +64,7 @@
 
     const LAND = `
       attribute vec2 a;
-      uniform float t, fly, aspect, lift;
+      uniform float t, fly, aspect, lift, boost;
       uniform vec2 look;
       uniform vec4 waves[3];
       varying float vH, vFog, vGlow;
@@ -83,7 +83,7 @@
         for (int i = 0; i < 3; i++) {
           float d = distance(vec2(x, z), waves[i].xy), r = waves[i].z * 9.;
           float ring = exp(-pow((d - r) * 1.1, 2.)) * waves[i].w;
-          h += ring * .75; vGlow += ring;
+          h += ring * .75 * boost; vGlow += ring * boost;
         }
         float lane = hash(vec2(floor(a.x * 40.), 3.));
         float packet = fract(s.y * .035 + t * (.05 + lane * .09) + lane * 7.);
@@ -149,7 +149,9 @@
     const lookNow = () => [mx * .32, -.06 + my * .07];
     function size() {
       const d = Math.min(devicePixelRatio || 1, small ? 2 : 1.75);
-      W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height);
+      const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight;
+      if (w === W && h === H) return;              // phone address bar sliding away: nothing to redo
+      W = w; H = h; cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height);
     }
     function draw(ms) {
       const dt = Math.min((ms - last) / 1000, .05), t = ms / 1000; last = ms;
@@ -175,7 +177,7 @@
       const ws = new Float32Array(waves.flatMap((w) => [w.x, w.z, w.age, Math.max(0, 1 - w.age / 2.4)]));
       for (const [prog, idx, mode, n] of [[solid, triBuf, gl.TRIANGLES, tris.length], [wire, lineBuf, gl.LINES, lines.length]]) {
         gl.useProgram(prog.p); attrib(gl, prog, 'a', grid, 2);
-        gl.uniform1f(prog.u.t, t); gl.uniform1f(prog.u.fly, fly); gl.uniform1f(prog.u.aspect, aspect); gl.uniform1f(prog.u.lift, lift);
+        gl.uniform1f(prog.u.t, t); gl.uniform1f(prog.u.fly, fly); gl.uniform1f(prog.u.aspect, aspect); gl.uniform1f(prog.u.lift, lift); gl.uniform1f(prog.u.boost, small ? 1.7 : 1);
         gl.uniform2fv(prog.u.look, look); gl.uniform4fv(prog.u.waves, ws); gl.uniform3fv(prog.u.blue, theme.blue);
         if (prog === solid) gl.uniform3fv(prog.u.bg, theme.bg);
         else { gl.uniform3fv(prog.u.accent, theme.accent); gl.uniform1f(prog.u.power, theme.light ? .62 : .8); }
@@ -193,7 +195,9 @@
     addEventListener('resize', () => { size(); if (still) draw(4000); });
     if (still) { draw(4000); onTheme.push(() => draw(4000)); return true; }
     addEventListener('pointermove', (e) => { tx = e.clientX / W - .5; ty = e.clientY / H - .5; }, { passive: true });
-    addEventListener('pointerdown', shock, { passive: true });
+    // on touch wait for the finger to lift, so a scroll (which cancels the pointer) makes no wave
+    addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') shock(e); }, { passive: true });
+    addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') shock(e); }, { passive: true });
     let alive = true;
     cv.addEventListener('webglcontextlost', () => { alive = false; });
     requestAnimationFrame(function loop(ms) { if (!alive) return; if (!document.hidden) draw(ms); requestAnimationFrame(loop); });
@@ -319,7 +323,7 @@
     stage.prepend(cv);
     function size() {
       px = Math.min(devicePixelRatio || 1, 2);
-      const s = Math.round(500 * clamp(stage.clientHeight / 170, .45, 1));   // the stage shrinks on short windows
+      const s = Math.round(500 * clamp(stage.clientHeight / 170, .45, 1.2));   // the stage shrinks on short windows
       cv.style.width = cv.style.height = s + 'px'; cv.width = cv.height = s * px; gl.viewport(0, 0, cv.width, cv.height);
     }
     size(); new ResizeObserver(() => { size(); draw(still ? 1000 : last); }).observe(stage);
@@ -334,9 +338,10 @@
     stage.addEventListener('pointercancel', () => { drag = false; });
     const api = { pulse(k) { blocks.forEach((b) => { if (b.layer === k % 3) b.hot = 1; }); } };
     if (still) { draw(1000); onTheme.push(() => draw(1000)); return api; }
-    let alive = true;
+    let alive = true, seen = true;
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }).observe(stage);   // rest while scrolled away
     cv.addEventListener('webglcontextlost', () => { alive = false; });
-    requestAnimationFrame(function loop(ms) { if (!alive) return; if (!document.hidden && cv.clientWidth) draw(ms); requestAnimationFrame(loop); });
+    requestAnimationFrame(function loop(ms) { if (!alive) return; if (!document.hidden && seen) draw(ms); requestAnimationFrame(loop); });
     return api;
   }
 
