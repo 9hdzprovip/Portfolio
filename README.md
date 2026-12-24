@@ -13,6 +13,7 @@ Personal portfolio of **Le Duc Chinh**, Java Backend Developer and Computer Scie
 
 ## Features
 - **Ask about Chinh:** pick a question and watch the answer go through an animated request trace, the same idea as the Datakit project.
+- **3D scene in plain WebGL:** a flight over a data landscape that speeds up as you scroll and ripples when you click, plus a cube that scrambles, solves itself and bursts apart on click. It falls back to canvas and CSS without WebGL, and stays still when reduced motion is on.
 - **Projects:** each entry links to its repository, and the larger ones expand to show what I built.
 - **Light and dark theme:** follows the system setting, with a manual toggle.
 - **CV download** and one-click email copy.
@@ -35,7 +36,7 @@ Any empty value hides the related button, so the page never shows broken links o
 ```
 index.html   # the website
 CNAME        # custom domain for GitHub Pages
-assets/      # favicon and technology icons
+assets/      # 3D scene (scene.js), project screenshots, favicon and technology icons
 cv/          # CV (PDF)
 design/      # README screenshots, original Stitch prompt, design tokens and reference screenshot
 ```
