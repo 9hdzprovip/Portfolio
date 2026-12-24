@@ -497,7 +497,7 @@
             <ul class="tags"><li>Python</li><li>MCP</li><li>LLM tool calling</li><li>PostgreSQL</li><li>BigQuery</li><li>Docker</li><li>LibreChat</li></ul>
             <img class="shot" src="assets/projects/datakit.webp" alt="Chatbot answering a question about the top advertisers in Germany with a ranked table" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
-              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Highlights</summary>
               <ul>
                 <li>Data pipeline from public BigQuery to Parquet snapshots to PostgreSQL, loading 45.5M rows reproducibly.</li>
                 <li>Query compiler behind a small set of flexible MCP tools, so the model chooses intent and never writes SQL.</li>
@@ -516,7 +516,7 @@
             <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>Apache POI</li><li>React</li></ul>
             <img class="shot" src="assets/projects/employee.webp" alt="Monthly overview with total payroll, attendance and payroll steps" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
-              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Highlights</summary>
               <ul>
                 <li>REST APIs organised as Controller, Service and Repository layers.</li>
                 <li>Monthly attendance and salary workflows linked by employee, with consistent business rules.</li>
@@ -534,7 +534,7 @@
             <ul class="tags"><li>Spring Boot 3</li><li>Spring Security</li><li>JWT</li><li>Hibernate</li><li>PostgreSQL</li></ul>
             <img class="shot" src="assets/projects/resident.webp" alt="Fee collection screen showing which households have paid" width="1280" height="720" loading="lazy" decoding="async"/>
             <details>
-              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>What I built</summary>
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Highlights</summary>
               <ul>
                 <li>Household, resident and change-history APIs.</li>
                 <li>Role-based authorisation with Spring Security for three staff roles.</li>
@@ -544,12 +544,21 @@
           </div>
         </li>
         <li class="project tilt3d">
-          <span class="when"></span>
+          <span class="when">2026</span>
           <div>
             <h3><a href="https://github.com/9hdzprovip/library-management-system" target="_blank" rel="noopener noreferrer">Library management system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
             <p>Full-stack app for books, authors, categories and borrow records, keeping availability correct across borrowing, returns and overdue items.</p>
             <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>PostgreSQL</li><li>React</li></ul>
             <img class="shot" src="assets/projects/library.webp" alt="Book catalog with covers, filters and available copies" width="1280" height="720" loading="lazy" decoding="async"/>
+            <details>
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Highlights</summary>
+              <ul>
+                <li>Borrowing workflow from request and approval to renewal, return and lost books, with overdue fines.</li>
+                <li>First-in, first-out reservation queue for books that are out of stock.</li>
+                <li>Row locking keeps stock correct: a test sends 10 borrowers after the last copy and exactly one succeeds.</li>
+                <li>JWT access and refresh tokens, with separate permissions for admins, librarians and readers.</li>
+              </ul>
+            </details>
           </div>
         </li>
         <li class="project tilt3d">
@@ -559,6 +568,14 @@
             <p>Side-scrolling platformer inspired by Super Mario Bros, built for the object-oriented programming course: movement, collisions, scoring and levels.</p>
             <ul class="tags"><li>Java</li><li>LibGDX</li><li>Gradle</li></ul>
             <img class="shot" src="assets/projects/bros-crush.webp" alt="Knight facing a goblin in the game" width="1280" height="720" loading="lazy" decoding="async"/>
+            <details>
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Highlights</summary>
+              <ul>
+                <li>Four levels built from Tiled maps, with traps, portals, chests and collectibles.</li>
+                <li>Box2D physics with melee and ranged attacks, plus a power-up mode.</li>
+                <li>Five enemy types, a final boss and two story endings.</li>
+              </ul>
+            </details>
           </div>
         </li>
       </ol>
