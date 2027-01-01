@@ -2,9 +2,9 @@
 
 Personal portfolio of **Le Duc Chinh**, Java Backend Developer and Computer Science student at HUST.
 
-🌐 Live: **https://9hdzprovip.bbroot.com**
+🌐 Live: **https://chinhld.id.vn**
 
-<a href="https://9hdzprovip.bbroot.com">
+<a href="https://chinhld.id.vn">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="design/home-light.webp" />
     <img src="design/home-dark.webp" width="100%" alt="Portfolio home page" />
